@@ -155,10 +155,43 @@ async function loadProjects() {
 }
 
 /* =========================================
-   7. Start
+   7. Dark-/Light-Mode
+   ========================================= */
+function initThemeToggle() {
+  const button = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    button.textContent = theme === "light" ? "☀️" : "🌙";
+  }
+
+  // Gespeicherte Auswahl laden (falls vorhanden)
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("theme");
+  } catch (e) {
+    /* localStorage nicht verfügbar – Standard verwenden */
+  }
+  applyTheme(savedTheme === "light" ? "light" : "dark");
+
+  button.addEventListener("click", () => {
+    const newTheme = root.dataset.theme === "light" ? "dark" : "light";
+    applyTheme(newTheme);
+    try {
+      localStorage.setItem("theme", newTheme);
+    } catch (e) {
+      /* Speichern nicht möglich – ignorieren */
+    }
+  });
+}
+
+/* =========================================
+   8. Start
    ========================================= */
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("year").textContent = new Date().getFullYear();
+  initThemeToggle();
   initNavigation();
   initHeaderShadow();
   initTypingEffect();

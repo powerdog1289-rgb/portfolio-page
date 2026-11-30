@@ -14,6 +14,30 @@
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   --transition: 0.3s ease;
   --header-height: 64px;
+  --header-bg: rgba(15, 17, 21, 0.85);
+  --hero-glow: #1b2a44;
+}
+
+/* Light Mode: überschreibt die Farben */
+[data-theme="light"] {
+  --color-bg: #f7f8fa;
+  --color-bg-alt: #eceff3;
+  --color-surface: #ffffff;
+  --color-text: #1a1d23;
+  --color-text-muted: #5b6470;
+  --color-accent: #1f6fd6;
+  --color-accent-hover: #3b85e6;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --header-bg: rgba(247, 248, 250, 0.85);
+  --hero-glow: #dbe8fb;
+}
+
+/* Sanfter Farbwechsel */
+body,
+.site-header,
+.section,
+.project-card {
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 /* =========================================
@@ -60,7 +84,7 @@ a {
   position: fixed;
   inset: 0 0 auto 0;
   height: var(--header-height);
-  background: rgba(15, 17, 21, 0.85);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   z-index: 100;
   transition: box-shadow var(--transition);
@@ -119,6 +143,25 @@ a {
   width: 100%;
 }
 
+/* Dark-/Light-Umschalter */
+.theme-toggle {
+  margin-left: auto;
+  margin-right: 1.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-text-muted);
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.4s ease, border-color var(--transition);
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+  transform: rotate(20deg);
+}
+
 /* Burger-Button (nur mobil sichtbar) */
 .nav__toggle {
   display: none;
@@ -155,7 +198,7 @@ a {
   display: grid;
   place-items: center;
   text-align: center;
-  background: radial-gradient(circle at 30% 20%, #1b2a44 0%, var(--color-bg) 60%);
+  background: radial-gradient(circle at 30% 20%, var(--hero-glow) 0%, var(--color-bg) 60%);
 }
 
 .hero__greeting {

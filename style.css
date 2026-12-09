@@ -434,3 +434,91 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =========================================
+   10. GitHub-Repositories
+   ========================================= */
+.section__intro {
+  margin: -1.5rem 0 2rem;
+  color: var(--color-text-muted);
+}
+
+.repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 1px solid transparent;
+  color: var(--color-text);
+  transition: transform var(--transition), border-color var(--transition),
+    opacity 0.7s ease;
+}
+
+.repo-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-accent);
+}
+
+.repo-card__name {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--color-accent);
+  word-break: break-word;
+}
+
+.repo-card__description {
+  margin: 0;
+  color: var(--color-text-muted);
+  flex: 1;
+}
+
+.repo-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.repo-card__language::before {
+  content: "●";
+  margin-right: 0.3rem;
+  color: var(--color-accent);
+}
+
+.repos__status {
+  color: var(--color-text-muted);
+}
+
+.btn--outline {
+  margin-top: 1.5rem;
+  background: transparent;
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  cursor: pointer;
+  font-size: 1rem;
+  animation: none;
+}
+
+.btn--outline:hover {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.btn[hidden] {
+  display: none;
+}

@@ -19,6 +19,7 @@
       <ul class="nav__menu" id="nav-menu">
         <li><a href="#about" class="nav__link">Über mich</a></li>
         <li><a href="#projects" class="nav__link">Projekte</a></li>
+        <li><a href="#github" class="nav__link">GitHub</a></li>
         <li><a href="#skills" class="nav__link">Skills</a></li>
         <li><a href="#contact" class="nav__link">Kontakt</a></li>
       </ul>
@@ -62,8 +63,19 @@
       </div>
     </section>
 
+    <!-- GitHub-Repositories (werden per JavaScript über die GitHub-API geladen) -->
+    <section id="github" class="section">
+      <div class="container">
+        <h2 class="section__title reveal">GitHub</h2>
+        <p class="section__intro reveal">Meine öffentlichen Repositories – live von GitHub geladen.</p>
+        <div class="repos" id="repos-grid"></div>
+        <p class="repos__status" id="repos-status" aria-live="polite"></p>
+        <button class="btn btn--outline" id="repos-more" type="button">Mehr laden</button>
+      </div>
+    </section>
+
     <!-- Skills -->
-    <section id="skills" class="section">
+    <section id="skills" class="section section--alt">
       <div class="container">
         <h2 class="section__title reveal">Skills</h2>
         <p class="reveal">[Platzhalter – folgt in einem späteren Schritt]</p>
@@ -71,7 +83,7 @@
     </section>
 
     <!-- Kontakt -->
-    <section id="contact" class="section section--alt">
+    <section id="contact" class="section">
       <div class="container">
         <h2 class="section__title reveal">Kontakt</h2>
         <p class="reveal">[Platzhalter – Kontaktformular folgt in einem späteren Schritt]</p>
@@ -86,5 +98,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="github.js"></script>
 </body>
 </html>

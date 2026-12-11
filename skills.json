@@ -1,0 +1,10 @@
+[
+  { "name": "Projektplanung", "level": 4, "category": "Projektmanagement" },
+  { "name": "Stakeholder-Kommunikation", "level": 4, "category": "Projektmanagement" },
+  { "name": "Workshop-Moderation", "level": 4, "category": "Projektmanagement" },
+  { "name": "Customer Journey Mapping", "level": 3, "category": "Projektmanagement" },
+  { "name": "Qualitätssicherung", "level": 3, "category": "Projektmanagement" },
+  { "name": "Rollout-Planung", "level": 3, "category": "Projektmanagement" },
+  { "name": "Fotografie", "level": 4, "category": "Kreativ" },
+  { "name": "Bildbearbeitung", "level": 4, "category": "Kreativ" }
+]

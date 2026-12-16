@@ -124,7 +124,7 @@ function createProjectCard(project) {
     <div class="project-card__image" aria-hidden="true">${project.initials}</div>
     <div class="project-card__body">
       <h3 class="project-card__title">${project.title}</h3>
-      <p class="project-card__meta">${project.period}</p>
+      ${project.period ? `<p class="project-card__meta">${project.period}</p>` : ""}
       <p class="project-card__text">${project.description}</p>
       <ul class="project-card__tags">${tags}</ul>
     </div>

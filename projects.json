@@ -2,15 +2,29 @@
   {
     "title": "Pocket Pilot",
     "initials": "PP",
-    "period": "[Zeitraum ergänzen]",
-    "description": "Webportal, mit dem Unternehmen ihre Kaffeevollautomaten zentral verwalten: Verbrauch, Wartung, Kaffeemenüs und Benutzer an einem Ort. [Deine Rolle und Aufgaben ergänzen]",
-    "tags": ["Produktmanagement", "[Tools ergänzen]"]
+    "period": "seit 2025",
+    "description": "Webportal, mit dem Unternehmen ihre Kaffeevollautomaten zentral verwalten: Verbrauch, Wartung, Kaffeemenüs und Benutzer an einem Ort. Als Junior Project Manager konzipiere ich neue Versionen und Features, stimme mich mit der Entwicklung ab, koordiniere Kostenvoranschläge und kümmere mich um Testing, Bugfixing, Kommunikation und Marketingmaterialien.",
+    "tags": ["Produktmanagement", "Stakeholder-Management", "Testing", "Release-Planung"]
   },
   {
     "title": "Workshop «Digitalisierung am POS»",
     "initials": "WS",
-    "period": "[Monat] 2026",
-    "description": "Interaktiver Workshop an der European Product Conference: Fachhändlerinnen und Fachhändler aus ganz Europa erarbeiteten ihre Customer Journey und Ideen, wie digitale Tools den Point of Sale unterstützen. Ich habe den Workshop [mit]konzipiert, die Moderationsunterlagen erstellt und eine Gruppe moderiert.",
-    "tags": ["Customer Journey Mapping", "Personas", "Moderation", "Mentimeter"]
+    "period": "Juni 2026",
+    "description": "Interaktiver Workshop an der European Product Conference: Fachhändlerinnen und Fachhändler aus ganz Europa erarbeiteten ihre Customer Journey und Ideen, wie digitale Tools den Point of Sale unterstützen. Ich habe den Workshop mit Unterstützung meiner Vorgesetzten konzipiert, die Moderationsunterlagen erstellt und ihn gemeinsam mit unserem Team durchgeführt.",
+    "tags": ["Konzeption", "Customer Journey Mapping", "Moderation", "Mentimeter"]
+  },
+  {
+    "title": "NFC-Visitenkarten",
+    "initials": "NFC",
+    "period": "2023–2024",
+    "description": "Digitale Visitenkarten mit NFC-Technologie für unser Unternehmen – Kontaktdaten lassen sich mit einem Antippen direkt aufs Smartphone übertragen.",
+    "tags": ["NFC", "Digitalisierung"]
+  },
+  {
+    "title": "Fotografie",
+    "initials": "FOTO",
+    "period": "Lehre als Mediamatiker",
+    "description": "Während meiner Lehre als Mediamatiker habe ich zahlreiche Fotografie-Projekte umgesetzt.",
+    "tags": ["Fotografie", "Gestaltung"]
   }
 ]

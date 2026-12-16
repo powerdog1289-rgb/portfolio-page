@@ -121,8 +121,7 @@ function createProjectCard(project) {
   const tags = project.tags.map((tag) => `<li>${tag}</li>`).join("");
 
   card.innerHTML = `
-    <div class="project-card__image" aria-hidden="true">${project.initials}</div>
-    <div class="project-card__body">
+      <div class="project-card__image">${project.image ? `<img src="${project.image}" alt="${project.imageAlt || ""}" loading="lazy" />` : `<span aria-hidden="true">${project.initials}</span>`}</div>    <div class="project-card__body">
       <h3 class="project-card__title">${project.title}</h3>
       ${project.period ? `<p class="project-card__meta">${project.period}</p>` : ""}
       <p class="project-card__text">${project.description}</p>

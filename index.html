@@ -3,15 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio von Timon Markwalder – Projekte, Skills und Kontakt." />
+  <meta name="description" content="Portfolio von Timon Markwalder – Junior Project Manager für digitale Produkte, ehemaliger UX Designer und Student Digital Business & AI." />
   <title>Timon Markwalder – Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <!-- Navigation -->
   <header class="site-header">
     <nav class="nav container" aria-label="Hauptnavigation">
-      <a href="#home" class="nav__logo">TM</a>
+      <a href="#home" class="nav__logo">Timon Markwalder</a>
       <button class="theme-toggle" id="theme-toggle" aria-label="Farbmodus wechseln">🌙</button>
       <button class="nav__toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
@@ -27,42 +33,74 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero: eigene Langzeitbelichtung als Bühne -->
     <section id="home" class="hero">
+      <img class="hero__photo" src="images/hero.jpg" alt="" />
+      <div class="hero__shade" aria-hidden="true"></div>
       <div class="container hero__content">
-        <p class="hero__greeting">Hallo, ich bin</p>
-        <h1 class="hero__title">Timon Markwalder</h1>
-        <p class="hero__subtitle">
-          <span class="typing" data-words='["Student Digital Business & AI", "Junior Project Manager", "Mediamatiker"]'></span><span class="typing__cursor">|</span>
+        <h1 class="hero__title">
+          <span class="hero__line">Timon</span>
+          <span class="hero__line">Markwalder</span>
+        </h1>
+        <span class="hero__trail" aria-hidden="true"></span>
+        <p class="hero__lead">
+          Ich bringe digitale Produkte von der Idee bis zum Release – als Junior Project Manager,
+          mit dem Blick eines UX Designers.
         </p>
         <a href="#projects" class="btn">Projekte ansehen</a>
       </div>
+      <p class="hero__credit">Foto: Langzeitbelichtung aus meiner Fotografie</p>
     </section>
 
     <!-- Über mich -->
     <section id="about" class="section">
-      <div class="container">
-        <h2 class="section__title reveal">Über mich</h2>
-        <div class="about reveal">
-          <p>
+      <div class="container about">
+        <h2 class="section__title">Über mich</h2>
+
+        <div class="about__text">
+          <p class="about__intro">
             Digitalisierung begeistert mich – besonders dann, wenn aus einer Idee ein Produkt
-            wird, das Menschen im Alltag wirklich nutzen. Nach meiner Lehre als Mediamatiker mit
-            Berufsmatura arbeite ich heute als Junior Project Manager im Bereich digitale Produkte
-            und studiere berufsbegleitend Digital Business &amp; AI an der Berner Fachhochschule.
+            wird, das Menschen im Alltag wirklich nutzen.
+          </p>
+          <p>
+            Nach meiner Lehre als Mediamatiker habe ich zwei Jahre als UX Designer gearbeitet und
+            dabei unter anderem das Display des Kaffeevollautomaten Z10 (SB) gestaltet. Heute bin
+            ich Junior Project Manager im Bereich digitale Produkte – hier habe ich meine Rolle
+            gefunden. UX begeistert mich aber nach wie vor.
           </p>
           <p>
             Genauso wichtig wie die Technik sind mir die Menschen dahinter: Ich bringe gerne Leute
             zusammen und übernehme Führung – auch in meiner Freizeit als Leiter in der Jungschar.
-            Als Ausgleich bin ich gerne sportlich unterwegs – aktuell vor allem auf dem Wasser.
+            Als Ausgleich bin ich gerne sportlich unterwegs, aktuell vor allem auf dem Wasser.
           </p>
         </div>
+
+        <!-- Werdegang: echte Reihenfolge, deshalb als geordnete Liste -->
+        <ol class="timeline" aria-label="Werdegang">
+          <li class="timeline__item">
+            <h3>Lehre als Mediamatiker</h3>
+            <p>mit Berufsmatura</p>
+          </li>
+          <li class="timeline__item">
+            <h3>UX Designer</h3>
+            <p>2 Jahre – u. a. Display der Z10 (SB)</p>
+          </li>
+          <li class="timeline__item">
+            <h3>Junior Project Manager</h3>
+            <p>seit 2025 – digitale Produkte</p>
+          </li>
+          <li class="timeline__item timeline__item--now">
+            <h3>Studium Digital Business &amp; AI</h3>
+            <p>berufsbegleitend, Berner Fachhochschule</p>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- Projekte (werden per JavaScript aus projects.json geladen) -->
     <section id="projects" class="section section--alt">
       <div class="container">
-        <h2 class="section__title reveal">Projekte</h2>
+        <h2 class="section__title">Projekte</h2>
         <div class="projects" id="projects-grid">
           <p class="projects__loading">Projekte werden geladen …</p>
         </div>
@@ -72,8 +110,10 @@
     <!-- GitHub-Repositories (werden per JavaScript über die GitHub-API geladen) -->
     <section id="github" class="section">
       <div class="container">
-        <h2 class="section__title reveal">GitHub</h2>
-        <p class="section__intro reveal">Meine öffentlichen Repositories – live von GitHub geladen.</p>
+        <div class="section__head">
+          <h2 class="section__title">GitHub</h2>
+          <p class="section__intro">Meine öffentlichen Repositories, live von GitHub geladen.</p>
+        </div>
         <div class="repos" id="repos-grid"></div>
         <p class="repos__status" id="repos-status" aria-live="polite"></p>
         <button class="btn btn--outline" id="repos-more" type="button">Mehr laden</button>
@@ -83,9 +123,11 @@
     <!-- Skills -->
     <section id="skills" class="section section--alt">
       <div class="container">
-        <h2 class="section__title reveal">Skills</h2>
-        <p class="section__intro reveal">Selbsteinschätzung auf einer Skala von 1 bis 5.</p>
-        <div class="skills reveal">
+        <div class="section__head">
+          <h2 class="section__title">Skills</h2>
+          <p class="section__intro">Selbsteinschätzung auf einer Skala von 1 bis 5.</p>
+        </div>
+        <div class="skills">
           <div class="skills__chart">
             <canvas id="skills-chart" role="img" aria-label="Balkendiagramm meiner Skills"></canvas>
           </div>
@@ -96,17 +138,56 @@
     </section>
 
     <!-- Kontakt -->
-    <section id="contact" class="section">
-      <div class="container">
-        <h2 class="section__title reveal">Kontakt</h2>
-        <p class="reveal">[Platzhalter – Kontaktformular folgt in einem späteren Schritt]</p>
+    <section id="contact" class="section section--contact">
+      <div class="container contact">
+        <div class="contact__info">
+          <h2 class="section__title">Kontakt</h2>
+          <p class="contact__lead">
+            Du hast eine Frage, ein Projekt oder möchtest dich austauschen? Schreib mir.
+          </p>
+          <a href="mailto:timon.markwalder@gmail.com" class="contact__mail">timon.markwalder@gmail.com</a>
+          <ul class="contact__links">
+            <li>
+              <a href="https://www.linkedin.com/in/timon-markwalder-2a778024a/" target="_blank" rel="noopener">LinkedIn</a>
+            </li>
+            <li>
+              <a href="https://github.com/powerdog1289-rgb" target="_blank" rel="noopener">GitHub</a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/timon_photographie/" target="_blank" rel="noopener">Instagram</a>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-field">
+            <label for="contact-name">Name</label>
+            <input type="text" id="contact-name" name="name" autocomplete="name" required />
+            <p class="form-field__error" id="contact-name-error" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="contact-email">E-Mail</label>
+            <input type="email" id="contact-email" name="email" autocomplete="email" required />
+            <p class="form-field__error" id="contact-email-error" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="contact-message">Nachricht</label>
+            <textarea id="contact-message" name="message" rows="5" required></textarea>
+            <p class="form-field__hint"><span id="contact-message-count">0</span> / mind. 20 Zeichen</p>
+            <p class="form-field__error" id="contact-message-error" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn btn--form">Nachricht senden</button>
+          <p class="contact-form__note">Beim Senden öffnet sich dein E-Mail-Programm mit der vorbereiteten Nachricht.</p>
+          <p class="contact-form__success" id="contact-success" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container site-footer__inner">
       <p>© <span id="year"></span> Timon Markwalder</p>
+      <a href="#home">Nach oben</a>
     </div>
   </footer>
 
@@ -114,5 +195,6 @@
   <script src="github.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
   <script src="skills.js"></script>
+  <script src="contact.js"></script>
 </body>
 </html>

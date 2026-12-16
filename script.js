@@ -24,70 +24,25 @@ function initNavigation() {
 }
 
 /* =========================================
-   2. Header-Schatten beim Scrollen
+   2. Header: über dem Foto transparent,
+      danach mit Hintergrund
    ========================================= */
-function initHeaderShadow() {
+function initHeader() {
   const header = document.querySelector(".site-header");
-  window.addEventListener("scroll", () => {
-    header.classList.toggle("site-header--scrolled", window.scrollY > 10);
-  });
-}
+  const hero = document.querySelector(".hero");
 
-/* =========================================
-   3. Tipp-Animation im Hero
-   ========================================= */
-function initTypingEffect() {
-  const element = document.querySelector(".typing");
-  if (!element) return;
-
-  const words = JSON.parse(element.dataset.words);
-  let wordIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-
-  function tick() {
-    const currentWord = words[wordIndex];
-    charIndex += isDeleting ? -1 : 1;
-    element.textContent = currentWord.slice(0, charIndex);
-
-    let delay = isDeleting ? 50 : 100;
-
-    if (!isDeleting && charIndex === currentWord.length) {
-      delay = 1800; // Wort kurz stehen lassen
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-      delay = 400;
-    }
-
-    setTimeout(tick, delay);
+  function update() {
+    const limit = hero.offsetHeight - header.offsetHeight;
+    header.classList.toggle("site-header--scrolled", window.scrollY > limit);
   }
 
-  tick();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 }
 
 /* =========================================
-   4. Elemente beim Scrollen einblenden
-   ========================================= */
-const revealObserver = new IntersectionObserver(
-  (entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("reveal--visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.15 }
-);
-
-function observeReveal(elements) {
-  elements.forEach((el) => revealObserver.observe(el));
-}
-
-/* =========================================
-   5. Aktiven Menüpunkt hervorheben
+   3. Aktiven Menüpunkt hervorheben
    ========================================= */
 function initActiveNavLink() {
   const sections = document.querySelectorAll("main section[id]");
@@ -112,57 +67,76 @@ function initActiveNavLink() {
 }
 
 /* =========================================
-   6. Projekte aus projects.json laden
+   4. Projekte aus projects.json laden
    ========================================= */
 function createProjectCard(project) {
-  const card = document.createElement("article");
-  card.className = "project-card reveal";
+  const article = document.createElement("article");
+  article.className = "project";
 
   const tags = project.tags.map((tag) => `<li>${tag}</li>`).join("");
 
-  card.innerHTML = `
-      <div class="project-card__image">${project.image ? `<img src="${project.image}" alt="${project.imageAlt || ""}" loading="lazy" />` : `<span aria-hidden="true">${project.initials}</span>`}</div>    <div class="project-card__body">
-      <h3 class="project-card__title">${project.title}</h3>
-      ${project.period ? `<p class="project-card__meta">${project.period}</p>` : ""}
-      <p class="project-card__text">${project.description}</p>
-      <ul class="project-card__tags">${tags}</ul>
+  // Galerie, Einzelbild oder Initialen als Platzhalter
+  let media;
+  let mediaClass = "project__media";
+  if (project.gallery) {
+    mediaClass += " project__media--gallery";
+    media = project.gallery
+      .map((photo) => `<img src="${photo.src}" alt="${photo.alt}" loading="lazy" />`)
+      .join("");
+  } else if (project.image) {
+    media = `<img src="${project.image}" alt="${project.imageAlt || ""}" loading="lazy" />`;
+  } else {
+    media = `<span aria-hidden="true">${project.initials}</span>`;
+  }
+
+  article.innerHTML = `
+    <figure class="${mediaClass}">${media}</figure>
+    <div class="project__body">
+      ${project.period ? `<p class="project__period">${project.period}</p>` : ""}
+      <h3 class="project__title">${project.title}</h3>
+      <p class="project__text">${project.description}</p>
+      <ul class="project__tags">${tags}</ul>
+      ${project.link ? `<a class="project__link" href="${project.link}" target="_blank" rel="noopener">${project.linkText || "Mehr erfahren"}</a>` : ""}
     </div>
   `;
-  return card;
+  return article;
 }
 
 async function loadProjects() {
-  const grid = document.getElementById("projects-grid");
+  const container = document.getElementById("projects-grid");
 
   try {
     const response = await fetch("projects.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const projects = await response.json();
 
-    grid.innerHTML = "";
-    projects.forEach((project, index) => {
-      const card = createProjectCard(project);
-      card.style.transitionDelay = `${index * 0.1}s`; // Karten nacheinander
-      grid.appendChild(card);
-    });
-
-    observeReveal(grid.querySelectorAll(".reveal"));
+    container.innerHTML = "";
+    projects.forEach((project) => container.appendChild(createProjectCard(project)));
   } catch (error) {
     console.error("Projekte konnten nicht geladen werden:", error);
-    grid.innerHTML = '<p class="projects__error">Projekte konnten nicht geladen werden.</p>';
+    container.innerHTML =
+      '<p class="projects__error">Projekte konnten nicht geladen werden. Bitte Seite neu laden.</p>';
   }
 }
 
 /* =========================================
-   7. Dark-/Light-Mode
+   5. Hell-/Dunkelmodus
    ========================================= */
 function initThemeToggle() {
   const button = document.getElementById("theme-toggle");
   const root = document.documentElement;
 
   function applyTheme(theme) {
-    root.dataset.theme = theme;
-    button.textContent = theme === "light" ? "☀️" : "🌙";
+    if (theme === "dark") {
+      root.dataset.theme = "dark";
+    } else {
+      delete root.dataset.theme; // hell ist Standard
+    }
+    button.textContent = theme === "dark" ? "☀️" : "🌙";
+    button.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Zum hellen Modus wechseln" : "Zum dunklen Modus wechseln"
+    );
   }
 
   // Gespeicherte Auswahl laden (falls vorhanden)
@@ -172,10 +146,10 @@ function initThemeToggle() {
   } catch (e) {
     /* localStorage nicht verfügbar – Standard verwenden */
   }
-  applyTheme(savedTheme === "light" ? "light" : "dark");
+  applyTheme(savedTheme === "dark" ? "dark" : "light");
 
   button.addEventListener("click", () => {
-    const newTheme = root.dataset.theme === "light" ? "dark" : "light";
+    const newTheme = root.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(newTheme);
     try {
       localStorage.setItem("theme", newTheme);
@@ -186,15 +160,13 @@ function initThemeToggle() {
 }
 
 /* =========================================
-   8. Start
+   6. Start
    ========================================= */
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("year").textContent = new Date().getFullYear();
   initThemeToggle();
   initNavigation();
-  initHeaderShadow();
-  initTypingEffect();
+  initHeader();
   initActiveNavLink();
-  observeReveal(document.querySelectorAll(".reveal"));
   loadProjects();
 });

@@ -18,6 +18,7 @@ function getThemeColors() {
     text: styles.getPropertyValue("--color-text").trim(),
     muted: styles.getPropertyValue("--color-text-muted").trim(),
     accent: styles.getPropertyValue("--color-accent").trim(),
+    secondary: styles.getPropertyValue("--color-secondary").trim(),
     grid: "rgba(128, 128, 128, 0.2)",
   };
 }
@@ -32,7 +33,7 @@ function formatLabel(name) {
 
 /* Pro Kategorie eine eigene Farbe */
 function colorForCategory(category, colors) {
-  return category === "Projektmanagement" ? colors.accent : "#f59e0b";
+  return category === "Projektmanagement" ? colors.secondary : colors.accent;
 }
 
 function renderSkillsChart() {
@@ -40,6 +41,8 @@ function renderSkillsChart() {
   const colors = getThemeColors();
 
   if (skillsChart) skillsChart.destroy(); // bei Theme-Wechsel neu zeichnen
+
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
 
   skillsChart = new Chart(canvas, {
     type: "bar",
@@ -52,7 +55,7 @@ function renderSkillsChart() {
           backgroundColor: skillsData.map((skill) =>
             colorForCategory(skill.category, colors)
           ),
-          borderRadius: 6,
+          borderRadius: 3,
           barThickness: 18,
         },
       ],

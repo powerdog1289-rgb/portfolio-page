@@ -4,7 +4,12 @@
     "initials": "PP",
     "period": "seit 2025",
     "description": "Webportal, mit dem Unternehmen ihre Kaffeevollautomaten zentral verwalten: Verbrauch, Wartung, Kaffeemenüs und Benutzer an einem Ort. Als Junior Project Manager konzipiere ich neue Versionen und Features, stimme mich mit der Entwicklung ab, koordiniere Kostenvoranschläge und kümmere mich um Testing, Bugfixing, Kommunikation und Marketingmaterialien.",
-    "tags": ["Produktmanagement", "Stakeholder-Management", "Testing", "Release-Planung"],
+    "tags": [
+      "Produktmanagement",
+      "Stakeholder-Management",
+      "Testing",
+      "Release-Planung"
+    ],
     "image": "images/pocket-pilot.jpg",
     "imageAlt": "Pocket Pilot: Webportal mit Statistiken, Kaffeevollautomat und Bezahlung per Smartphone"
   },
@@ -13,7 +18,12 @@
     "initials": "WS",
     "period": "Juni 2026",
     "description": "Interaktiver Workshop an der European Product Conference: Fachhändlerinnen und Fachhändler aus ganz Europa erarbeiteten ihre Customer Journey und Ideen, wie digitale Tools den Point of Sale unterstützen. Ich habe den Workshop mit Unterstützung meiner Vorgesetzten konzipiert, die Moderationsunterlagen erstellt und ihn gemeinsam mit unserem Team durchgeführt.",
-    "tags": ["Konzeption", "Customer Journey Mapping", "Moderation", "Mentimeter"],
+    "tags": [
+      "Konzeption",
+      "Customer Journey Mapping",
+      "Moderation",
+      "Mentimeter"
+    ],
     "image": "images/workshop.jpg",
     "imageAlt": "Workshop-Raum an der European Product Conference mit Gruppentischen"
   },
@@ -22,7 +32,10 @@
     "initials": "NFC",
     "period": "2023–2024",
     "description": "Digitale Visitenkarten mit NFC-Technologie für unser Unternehmen – Kontaktdaten lassen sich mit einem Antippen direkt aufs Smartphone übertragen.",
-    "tags": ["NFC", "Digitalisierung"],
+    "tags": [
+      "NFC",
+      "Digitalisierung"
+    ],
     "image": "images/nfc.svg",
     "imageAlt": "Illustration: NFC-Visitenkarte überträgt Kontaktdaten aufs Smartphone"
   },
@@ -30,9 +43,27 @@
     "title": "Fotografie",
     "initials": "FOTO",
     "period": "Lehre als Mediamatiker",
-    "description": "Während meiner Lehre als Mediamatiker habe ich zahlreiche Fotografie-Projekte umgesetzt.",
-    "tags": ["Fotografie", "Gestaltung"],
-    "image": "images/fotografie.jpg",
-    "imageAlt": "Langzeitbelichtung einer Autobahn bei Nacht mit Lichtspuren"
+    "description": "Während meiner Lehre als Mediamatiker habe ich zahlreiche Fotografie-Projekte umgesetzt – am liebsten nachts mit Langzeitbelichtung und Lichtmalerei.",
+    "tags": [
+      "Fotografie",
+      "Langzeitbelichtung",
+      "Lichtmalerei"
+    ],
+    "link": "https://www.instagram.com/timon_photographie/",
+    "linkText": "Mehr Fotos auf Instagram",
+    "gallery": [
+      {
+        "src": "images/lichtmalerei.jpg",
+        "alt": "Lichtmalerei: leuchtende Kreise vor einer Person bei Nacht, im Hintergrund rotes Leuchtschild und nasse Strasse"
+      },
+      {
+        "src": "images/strasse-nacht.jpg",
+        "alt": "Kurvige Strasse in völliger Dunkelheit mit roten und weissen Lichtspuren"
+      },
+      {
+        "src": "images/fotografie.jpg",
+        "alt": "Langzeitbelichtung einer Autobahn bei Nacht mit Lichtspuren"
+      }
+    ]
   }
 ]
